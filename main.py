@@ -1,5 +1,4 @@
-"""CRUD relacional em PostgreSQL (AWS RDS) — Trabalho Prático de Engenharia de Dados, Parte 1.
-Tabelas: usuario, professor, leciona, turma."""
+"""CRUD relacional em PostgreSQL (AWS RDS) — Trabalho Prático de Engenharia de Dados, Parte 1"""
 import sys
 
 import psycopg2
