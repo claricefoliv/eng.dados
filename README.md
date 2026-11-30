@@ -1,26 +1,30 @@
-# Atividade 1: Implementação com arquivos.
-> **Repositório destinado à primeira atividade prática da disciplina de Engenharia de Dados.**
+# CRUD Relacional — PostgreSQL na AWS (Engenharia de Dados, Parte 1)
 
-## Informações da Disciplina
-* **Matéria:** Engenharia de Dados
-* **Professor Orientador:** André Brito
+Programa em Python (CLI) que faz **Create, Read, Update e Delete** nas tabelas
+`usuario`, `professor`, `leciona` e `turma` do esquema *universidade*,
+em um PostgreSQL hospedado no AWS RDS.
 
-## Equipe de Desenvolvimento
-* Este projeto foi desenvolvido em colaboração pelas discentes:
-* Laila Beatriz de Souza Pereira
-* Sayonara Honorato dos Santos
-* Clarice Lopes Fernandes de Oliveira
+Cada operação mostra o efeito no banco (linhas inseridas, antes/depois do update,
+linha removida), e as colunas/chaves são lidas do `information_schema`.
 
-## Sobre o Projeto
-O objetivo desta atividade é realizar a extração, processamento e exportação de dados a partir de um arquivo `.csv` contendo informações de discentes de graduação (2026). O sistema foi projetado para:
-1. **Ler** os dados do arquivo CSV e mapeá-los para uma estrutura orientada a objetos (Classe `Discente`).
-2. **Armazenar** os registros em memória através de uma lista.
-3. **Formatar e Imprimir** as informações detalhadas de cada discente.
-4. **Exportar** os dados processados para um arquivo texto (`.txt`).
+## Como rodar
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env     # preencha com os dados do RDS
+python main.py
+```
 
-## Especificações:
-* **Linguagem:** Python
-* **Bibliotecas:** `csv` (Nativa)
+## Banco
+1. Crie a instância RDS PostgreSQL (veja o passo a passo combinado com o grupo).
+2. Rode o script `universidade-dump-engdados.sql` no banco (DBeaver/pgAdmin/psql). Na primeira execução, apague (ou ignore o erro da) linha 1, `DROP SCHEMA universidade CASCADE;`, pois o schema ainda não existe. As tabelas ficam no schema `universidade` (configurável em `PGSCHEMA` no `.env`).
+3. Garanta que o Security Group libera a porta 5432 para o seu IP.
 
-## Como Executar:
-_Em andamento..._
+## Detalhes do esquema tratados
+- `usuario.email` e `usuario.telefone` são arrays: digite vários valores separados por vírgula.
+- Campos ENUM (formação, jornada) mostram as opções válidas ao digitar.
+- `turma.id_turma` usa `seq_turma`; como o dump insere ids fixos, o programa alinha a sequence antes de inserir (evita erro de chave duplicada).
+- `leciona` tem chave composta (id_turma, mat_professor).
+
+## Grupo
+- Nome 1, Nome 2, Nome 3
