@@ -1,4 +1,3 @@
-"""Conexão com o PostgreSQL (AWS RDS) usando variáveis de ambiente."""
 import os
 
 import psycopg2
