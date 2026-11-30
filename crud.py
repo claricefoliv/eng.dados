@@ -1,5 +1,3 @@
-"""CRUD genérico: descobre colunas, tipos e chaves primárias direto do banco
-(information_schema), então funciona com o esquema 'universidade' do dump."""
 import os
 import re
 
